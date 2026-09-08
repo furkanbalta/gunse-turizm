@@ -1,31 +1,680 @@
-<!doctype html>
-<html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B2E4F" />
-    <title>Günse Turizm Taşımacılık · Çankırı | Tur & Gezi Organizasyonu</title>
-    <meta
-      name="description"
-      content="Günse Turizm Çankırı — günübirlik kültür turları, Ilgaz doğa kaçamakları, grup ve okul gezileri ile özel tur organizasyonu. Konforlu araçlar, deneyimli ekip, güvenli yolculuk."
-    />
-    <meta name="keywords" content="Çankırı turizm, Çankırı tur, Ilgaz turu, gezi organizasyonu, grup gezisi, okul gezisi, Günse Turizm" />
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Manrope', 'Helvetica Neue', Arial, sans-serif; background: #F6F3EC; color: #14130F; -webkit-font-smoothing: antialiased; }
+    a { color: #14130F; transition: color .2s, background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+    a:hover { color: #7A6200; }
+    input, select, textarea, button { font-family: 'Manrope', sans-serif; }
+    input:focus, textarea:focus { outline: none; border-color: #14130F !important; box-shadow: 0 0 0 3px rgba(245,196,0,0.35); }
+    ::selection { background: #F5C400; color: #14130F; }
+    .gh-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .gh-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -20px rgba(20,19,15,0.28); }
+    .gh-zoom { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .gh-card:hover .gh-zoom, .gh-tile:hover .gh-zoom { transform: scale(1.05); }
+    .gh-tile { transition: transform .35s; }
+    @keyframes gh-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes gh-kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+    .gh-slide { position: absolute; inset: 0; background-size: cover; background-position: center; transition: opacity 1.4s ease; will-change: transform, opacity; }
+    .gh-slide-on { animation: gh-kenburns 9s linear both; }
+    .gh-rise { animation: gh-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    .gh-rise-2 { animation: gh-rise .9s .15s cubic-bezier(.2,.8,.2,1) both; }
+    .gh-rise-3 { animation: gh-rise .9s .3s cubic-bezier(.2,.8,.2,1) both; }
+    @media (max-width: 760px) {
+      nav { display: none !important; }
+      .gh-desktop-cta { display: none !important; }
+      .gh-burger { display: inline-flex !important; }
+      .gh-hero-side { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      .gh-gal-wide { grid-column: span 1 !important; grid-row: span 1 !important; }
+    }
+  </style>
+</helmet>
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Günse Turizm Taşımacılık · Çankırı" />
-    <meta property="og:description" content="Çankırı'dan başlayan unutulmaz gezi rotaları. Tur & gezi organizasyonunuz için doğru adres." />
-    <meta property="og:locale" content="tr_TR" />
+<div style="min-width:320px;">
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- NAV -->
+  <div data-screen-label="Navigasyon" style="position:absolute; top:0; left:0; right:0; z-index:40;">
+    <div style="max-width:1240px; margin:0 auto; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap;">
+      <a href="#top" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#FFFFFF;">
+        <svg width="54" height="54" viewBox="0 0 54 54" aria-label="Günse Hayat logo" style="flex:none; filter:drop-shadow(0 8px 16px rgba(0,0,0,0.4));">
+          <defs>
+            <linearGradient id="gh-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD84A"></stop><stop offset="1" stop-color="#F0B800"></stop></linearGradient>
+            <marker id="gh-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#14130F"></path></marker>
+          </defs>
+          <rect x="6" y="6" width="42" height="42" rx="12" transform="rotate(-10 27 27)" fill="url(#gh-lg)"></rect>
+          <rect x="6" y="6" width="42" height="42" rx="12" transform="rotate(-10 27 27)" fill="none" stroke="#14130F" stroke-opacity="0.12"></rect>
+          <path d="M38 27 A11 11 0 1 1 33 17.5" fill="none" stroke="#14130F" stroke-width="5.5" stroke-linecap="round" marker-end="url(#gh-arrow)"></path>
+          <path d="M38 27 L27 27" stroke="#14130F" stroke-width="5.5" stroke-linecap="round"></path>
+          <path d="M38 27 A11 11 0 1 1 33.8 18.6" fill="none" stroke="#F5C400" stroke-width="1.1" stroke-dasharray="2.4 2.6" opacity="0.9"></path>
+          <circle cx="27" cy="27" r="1.6" fill="#F5C400"></circle>
+        </svg>
+        <div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px; line-height:1; letter-spacing:-0.03em; display:flex; gap:7px; font-style:italic;">
+            <span>GÜNSE</span><span style="color:#F5C400;">HAYAT</span>
+          </div>
+          <div style="font-size:9.5px; font-weight:700; letter-spacing:0.28em; color:rgba(255,255,255,0.7); margin-top:5px;">TURİZM SEYAHAT ACENTESİ</div>
+        </div>
+      </a>
+      <nav style="display:flex; gap:28px; align-items:center; font-weight:600; font-size:14px; margin-left:auto;">
+        <a href="#turlar" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">Turlar</a>
+        <a href="#hakkimizda" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">Hakkımızda</a>
+        <a href="#kurumsal" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">Kurumsal</a>
+        <a href="#galeri" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">Galeri</a>
+        <a href="#sss" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">SSS</a>
+        <a href="#iletisim" style="text-decoration:none; color:rgba(255,255,255,0.85);" style-hover="color:#F5C400;">İletişim</a>
+      </nav>
+      <a class="gh-desktop-cta" href="#rezervasyon" style="background:#F5C400; color:#14130F; text-decoration:none; font-weight:800; font-size:14px; padding:12px 22px; border-radius:999px;" style-hover="background:#FFFFFF; color:#14130F;">Rezervasyon</a>
+      <button class="gh-burger" onClick="{{ toggleMenu }}" aria-label="Menüyü aç/kapat" style="display:none; width:46px; height:46px; border:1px solid rgba(255,255,255,0.35); border-radius:50%; background:rgba(20,19,15,0.35); backdrop-filter:blur(8px); cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:4.5px; padding:0; flex:none;">
+        <span style="{{ burgerBar1 }}"></span>
+        <span style="{{ burgerBar2 }}"></span>
+        <span style="{{ burgerBar3 }}"></span>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeMenu }}" style="margin:0 16px; background:#F6F3EC; border-radius:18px; box-shadow:0 30px 60px rgba(20,19,15,0.35); display:flex; flex-direction:column; padding:8px 22px 18px;">
+        <a href="#turlar" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px; border-bottom:1px solid #E6E1D4;">Turlar</a>
+        <a href="#hakkimizda" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px; border-bottom:1px solid #E6E1D4;">Hakkımızda</a>
+        <a href="#kurumsal" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px; border-bottom:1px solid #E6E1D4;">Kurumsal</a>
+        <a href="#galeri" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px; border-bottom:1px solid #E6E1D4;">Galeri</a>
+        <a href="#sss" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px; border-bottom:1px solid #E6E1D4;">SSS</a>
+        <a href="#iletisim" style="text-decoration:none; font-weight:600; font-size:17px; padding:14px 4px;">İletişim</a>
+        <a href="#rezervasyon" style="background:#14130F; color:#F5C400; text-decoration:none; font-weight:800; font-size:15.5px; padding:15px; border-radius:999px; text-align:center; margin-top:8px;">Rezervasyon</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- HERO -->
+  <section id="top" data-screen-label="Hero" style="position:relative; min-height:min(92vh,860px); background:#14130F; color:#FFFFFF; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+    <div style="position:absolute; inset:0;">{{ heroSlides }}</div>
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,19,15,0.78) 0%, rgba(20,19,15,0.45) 50%, rgba(20,19,15,0.15) 100%), linear-gradient(180deg, rgba(20,19,15,0.55) 0%, rgba(20,19,15,0.25) 35%, rgba(20,19,15,0.5) 65%, rgba(20,19,15,0.94) 100%);"></div>
+    <div style="position:absolute; right:24px; top:50%; transform:translateY(-50%); z-index:3; display:flex; flex-direction:column; gap:10px;">
+      <sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="4">
+        <button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="{{ d.style }}"></button>
+      </sc-for>
+    </div>
+    <div style="position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,0.15); z-index:3;">
+      <div style="{{ heroProgressStyle }}"></div>
+    </div>
+    <div style="position:relative; z-index:2; max-width:1240px; width:100%; margin:0 auto; padding:clamp(140px,22vh,200px) 24px clamp(36px,5vw,56px); box-sizing:border-box; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; justify-content:space-between;">
+      <div style="flex:1 1 520px; min-width:280px;">
+        <div class="gh-rise" style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#F5C400;">
+          <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+          <span key="{{ heroKicker }}" class="gh-rise">{{ heroKicker }}</span>
+        </div>
+        <h1 class="gh-rise-2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(46px,7vw,96px); line-height:0.98; letter-spacing:-0.03em; margin:22px 0 22px; max-width:14ch; text-shadow:0 2px 24px rgba(20,19,15,0.45);">Çankırı'dan yola çıkın, <em key="{{ heroWord }}" class="gh-rise" style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F5C400; display:inline-block;">{{ heroWord }}</em> keşfedin.</h1>
+        <p class="gh-rise-3" style="font-size:clamp(16px,1.4vw,19px); line-height:1.6; color:#FFFFFF; max-width:520px; margin:0; text-shadow:0 1px 12px rgba(20,19,15,0.5);">Günübirlik kültür turlarından yurtiçi paket turlara — iyi planlanmış, konforlu ve güvenli geziler.</p>
+        <div class="gh-rise-3" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:32px;">
+          <a href="#turlar" style="background:#F5C400; color:#14130F; text-decoration:none; font-weight:800; font-size:15px; padding:16px 30px; border-radius:999px;" style-hover="background:#FFFFFF; color:#14130F; transform:translateY(-2px);">Turları İncele</a>
+          <a href="tel:+903762121880" style="border:1px solid rgba(255,255,255,0.4); color:#FFFFFF; text-decoration:none; font-weight:700; font-size:15px; padding:16px 26px; border-radius:999px; backdrop-filter:blur(6px);" style-hover="border-color:#F5C400; color:#F5C400;">0376 212 18 80</a>
+        </div>
+      </div>
+      <div class="gh-hero-side gh-rise-3" style="flex:0 1 300px; display:flex; flex-direction:column; gap:18px; border-left:1px solid rgba(255,255,255,0.22); padding-left:26px;">
+        <div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.01em;">Planlı programlar</div>
+          <div style="color:rgba(255,255,255,0.65); font-size:14px; line-height:1.55; margin-top:4px;">Saat saat belirlenmiş, sürprizsiz tur akışı.</div>
+        </div>
+        <div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.01em;">Konforlu ulaşım</div>
+          <div style="color:rgba(255,255,255,0.65); font-size:14px; line-height:1.55; margin-top:4px;">Bakımlı araçlar, deneyimli kaptanlar.</div>
+        </div>
+        <div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.01em;">Kolay rezervasyon</div>
+          <div style="color:rgba(255,255,255,0.65); font-size:14px; line-height:1.55; margin-top:4px;">Telefon, WhatsApp ya da form ile.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURLAR -->
+  <section id="turlar" data-screen-label="Turlar" style="scroll-margin-top:24px; padding:clamp(64px,9vw,112px) 0 clamp(48px,7vw,88px);">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#7A6200;">
+            <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+            TUR PROGRAMLARI
+          </div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 12px;">Öne çıkan <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">turlarımız</em></h2>
+          <p style="color:#5E5A4E; font-size:16.5px; line-height:1.6; margin:0; max-width:520px;">Çankırı kalkışlı günübirlik geziler ve konaklamalı yurtiçi paket turlar.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; background:#FFFFFF; padding:6px; border-radius:999px; border:1px solid #E6E1D4;">
+          <button onClick="{{ setHepsi }}" style="{{ tabHepsi }}">Tümü</button>
+          <button onClick="{{ setGunubirlik }}" style="{{ tabGun }}">Günübirlik</button>
+          <button onClick="{{ setPaket }}" style="{{ tabPaket }}">Paket Turlar</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; margin-top:44px;">
+        <sc-for list="{{ tours }}" as="tur" hint-placeholder-count="6">
+          <div class="gh-card" style="background:#FFFFFF; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 0 rgba(20,19,15,0.06), 0 12px 30px -18px rgba(20,19,15,0.25);">
+            <div style="position:relative; aspect-ratio:4/3; overflow:hidden; background:#E6E1D4;">
+              <div class="gh-zoom" style="position:absolute; inset:0;">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-{{ tur.slot }}" shape="rect" src="{{ tur.img }}" credit="{{ tur.credit }}" placeholder="Tur fotoğrafı" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import>
+              </div>
+              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,19,15,0) 45%, rgba(20,19,15,0.7) 100%); pointer-events:none;"></div>
+              <div style="position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.9); backdrop-filter:blur(6px); color:#14130F; font-size:11.5px; font-weight:700; letter-spacing:0.1em; padding:6px 12px; border-radius:999px; z-index:2; pointer-events:none;">{{ tur.badge }}</div>
+              <div style="position:absolute; left:18px; right:18px; bottom:16px; z-index:2; pointer-events:none;">
+                <div style="color:rgba(255,255,255,0.75); font-size:12.5px; font-weight:600; letter-spacing:0.04em;">{{ tur.sure }}</div>
+                <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:24px; line-height:1.1; letter-spacing:-0.02em; color:#FFFFFF; margin-top:4px;">{{ tur.title }}</div>
+              </div>
+            </div>
+            <div style="padding:20px 22px 22px; display:flex; flex-direction:column; gap:14px; flex:1;">
+              <div style="color:#5E5A4E; font-size:15px; line-height:1.6; flex:1;">{{ tur.desc }}</div>
+              <sc-if value="{{ showPrices }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid #EEEAE0; padding-top:16px;">
+                  <div>
+                    <div style="font-size:11.5px; color:#8E8977; font-weight:600; letter-spacing:0.06em;">KİŞİ BAŞI</div>
+                    <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.02em; margin-top:2px;">{{ tur.price }}</div>
+                  </div>
+                  <a href="#rezervasyon" style="background:#14130F; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13.5px; padding:12px 20px; border-radius:999px;" style-hover="background:#F5C400; color:#14130F;">Rezervasyon</a>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hidePrices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; gap:10px; border-top:1px solid #EEEAE0; padding-top:16px;">
+                  <a href="#rezervasyon" style="flex:1; background:#14130F; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13.5px; padding:13px; border-radius:999px; text-align:center;" style-hover="background:#F5C400; color:#14130F;">Rezervasyon</a>
+                  <a href="https://wa.me/{{ waNumber }}?text={{ tur.waText }}" target="_blank" rel="noopener" style="flex:1; border:1.5px solid #14130F; color:#14130F; text-decoration:none; font-weight:700; font-size:13.5px; padding:13px; border-radius:999px; text-align:center;" style-hover="background:#1DA851; border-color:#1DA851; color:#FFFFFF;">Bilgi Al</a>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAKKIMIZDA -->
+  <section id="hakkimizda" data-screen-label="Hakkımızda" style="scroll-margin-top:24px; padding:clamp(56px,8vw,96px) 0;">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:clamp(32px,6vw,80px); align-items:center;">
+      <div style="position:relative;">
+        <div class="gh-tile" style="position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/3.2; box-shadow:0 40px 80px -30px rgba(20,19,15,0.35);">
+          <div class="gh-zoom" style="position:absolute; inset:0;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-hakkimizda" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/General_view_of_%C3%87ank%C4%B1r%C4%B1.jpeg/1920px-General_view_of_%C3%87ank%C4%B1r%C4%B1.jpeg" credit="Foto: XperfectTR / Wikimedia Commons" placeholder="Ekip / araç / tur fotoğrafı" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import>
+          </div>
+        </div>
+        <div style="position:absolute; right:-10px; bottom:-22px; background:#F5C400; color:#14130F; border-radius:18px; padding:18px 22px; box-shadow:0 20px 40px -16px rgba(20,19,15,0.4);">
+          <div style="font-family:'Instrument Serif',serif; font-style:italic; font-size:30px; line-height:1;">Çankırı</div>
+          <div style="font-size:11.5px; font-weight:700; letter-spacing:0.16em; margin-top:6px;">MERKEZLİ ACENTE</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#7A6200;">
+          <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+          HAKKIMIZDA
+        </div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 18px;">Çankırı'nın <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">seyahat</em> acentesi</h2>
+        <p style="color:#5E5A4E; font-size:16.5px; line-height:1.75; margin:0 0 14px;">Günse Hayat Turizm, Çankırı merkezli bir turizm seyahat acentesidir. Günübirlik kültür gezilerinden uzun soluklu yurtiçi paket turlara kadar tüm programlarımızı kendi ekibimizle planlıyor, her adımı yola çıkmadan önce netleştiriyoruz.</p>
+        <p style="color:#5E5A4E; font-size:16.5px; line-height:1.75; margin:0 0 26px;">Bireysel turların yanı sıra kurumlara ve kamuya yönelik ihale bazlı taşıma ve tur organizasyonları da üstleniyoruz.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 24px;">
+          <div style="display:flex; gap:12px; align-items:flex-start; border-top:1px solid #DDD8CA; padding-top:12px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#F5C400; margin-top:7px; flex:none;"></span>
+            <div style="font-weight:600; font-size:15px; line-height:1.5;">Çankırı kalkışlı, planlı programlar</div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start; border-top:1px solid #DDD8CA; padding-top:12px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#F5C400; margin-top:7px; flex:none;"></span>
+            <div style="font-weight:600; font-size:15px; line-height:1.5;">Deneyimli rehber ve kaptan kadrosu</div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start; border-top:1px solid #DDD8CA; padding-top:12px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#F5C400; margin-top:7px; flex:none;"></span>
+            <div style="font-weight:600; font-size:15px; line-height:1.5;">Küçük gruplarla konforlu seyahat</div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start; border-top:1px solid #DDD8CA; padding-top:12px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#F5C400; margin-top:7px; flex:none;"></span>
+            <div style="font-weight:600; font-size:15px; line-height:1.5;">İhale bazlı kurumsal tur &amp; taşıma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KURUMSAL / İHALE -->
+  <section id="kurumsal" data-screen-label="Kurumsal ve İhale" style="scroll-margin-top:24px; padding:0 24px;">
+    <div style="max-width:1240px; margin:0 auto; background:#14130F; color:#FFFFFF; border-radius:28px; padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px); display:flex; flex-wrap:wrap; gap:clamp(28px,5vw,56px); align-items:center; justify-content:space-between; position:relative; overflow:hidden;">
+      <div style="position:absolute; right:-120px; top:-120px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle, rgba(245,196,0,0.22), rgba(245,196,0,0) 70%); pointer-events:none;"></div>
+      <div style="flex:1 1 460px; min-width:280px; position:relative;">
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#F5C400;">
+          <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+          KURUMSAL &amp; İHALE
+        </div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(30px,4vw,52px); line-height:1.02; letter-spacing:-0.03em; margin:18px 0 14px;">Kurumlara ve kamuya <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F5C400;">ihale bazlı</em> çözümler</h2>
+        <p style="color:rgba(255,255,255,0.7); font-size:16px; line-height:1.7; margin:0 0 24px; max-width:560px;">Bireysel turların yanı sıra kurumlara ve kamuya yönelik ihale bazlı tur, gezi ve taşıma organizasyonları üstleniyoruz. Şartname kapsamında teklif hazırlıyor, organizasyonu uçtan uca yönetiyoruz.</p>
+        <div style="display:flex; flex-direction:column; gap:0;">
+          <div style="display:flex; gap:14px; align-items:center; padding:12px 0; border-top:1px solid rgba(255,255,255,0.14);">
+            <span style="font-family:'Instrument Serif',serif; font-style:italic; color:#F5C400; font-size:20px; width:28px;">01</span>
+            <div style="font-weight:600; font-size:15.5px;">Kamu kurumları için ihale bazlı gezi ve taşıma</div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; padding:12px 0; border-top:1px solid rgba(255,255,255,0.14);">
+            <span style="font-family:'Instrument Serif',serif; font-style:italic; color:#F5C400; font-size:20px; width:28px;">02</span>
+            <div style="font-weight:600; font-size:15.5px;">Okul, personel ve grup organizasyonları</div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; padding:12px 0; border-top:1px solid rgba(255,255,255,0.14); border-bottom:1px solid rgba(255,255,255,0.14);">
+            <span style="font-family:'Instrument Serif',serif; font-style:italic; color:#F5C400; font-size:20px; width:28px;">03</span>
+            <div style="font-weight:600; font-size:15.5px;">Şartnameye uygun teklif ve raporlama</div>
+          </div>
+        </div>
+      </div>
+      <div style="flex:0 1 340px; min-width:270px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(8px); border-radius:22px; padding:28px 26px; position:relative;">
+        <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.02em; line-height:1.15;">İhale ve kurumsal talepler için</div>
+        <p style="color:rgba(255,255,255,0.65); font-size:14.5px; line-height:1.6; margin:12px 0 22px;">Şartnamenizi iletin, aynı gün dönüş yapalım.</p>
+        <a href="tel:+903762121880" style="display:block; background:#F5C400; color:#14130F; text-decoration:none; font-weight:800; font-size:16px; padding:15px; border-radius:999px; text-align:center;" style-hover="background:#FFFFFF; color:#14130F;">0376 212 18 80</a>
+        <a href="https://wa.me/{{ waNumber }}" target="_blank" rel="noopener" style="display:block; border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; text-decoration:none; font-weight:700; font-size:15px; padding:14px; border-radius:999px; text-align:center; margin-top:10px;" style-hover="border-color:#F5C400; color:#F5C400;">WhatsApp'tan Yazın</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERİ -->
+  <section id="galeri" data-screen-label="Galeri" style="scroll-margin-top:24px; padding:clamp(64px,9vw,112px) 0 clamp(48px,7vw,88px);">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:36px;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#7A6200;">
+            <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+            GALERİ
+          </div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 0;">Turlarımızdan <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">kareler</em></h2>
+        </div>
+        <p style="color:#5E5A4E; font-size:15px; line-height:1.6; margin:0; max-width:360px;">Fotoğrafları sürükleyip bırakarak kendi karelerinizle değiştirebilirsiniz.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); grid-auto-rows:220px; grid-auto-flow:dense; gap:14px;">
+        <div class="gh-tile gh-gal-wide" style="position:relative; border-radius:18px; overflow:hidden; grid-column:span 2; grid-row:span 2;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-1" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/%C3%87ank%C4%B1r%C4%B1_158.jpg/1920px-%C3%87ank%C4%B1r%C4%B1_158.jpg" credit="Foto: Dosseman / Wikimedia Commons" placeholder="Tur fotoğrafı 1" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">Çankırı</div>
+        </div>
+        <div class="gh-tile" style="position:relative; border-radius:18px; overflow:hidden;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-2" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/%C3%87ank%C4%B1r%C4%B1_tuz_kayas%C4%B1.jpg/1920px-%C3%87ank%C4%B1r%C4%B1_tuz_kayas%C4%B1.jpg" credit="Foto: Acar54 / Wikimedia Commons" placeholder="Tur fotoğrafı 2" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">Tuz Mağarası</div>
+        </div>
+        <div class="gh-tile" style="position:relative; border-radius:18px; overflow:hidden;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-3" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Ilgaz_Da%C4%9F%C4%B1_-_panoramio.jpg" credit="Foto: Jorge Franganillo / Wikimedia Commons" placeholder="Tur fotoğrafı 3" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">Ilgaz</div>
+        </div>
+        <div class="gh-tile" style="position:relative; border-radius:18px; overflow:hidden;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-4" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Amasra_364.JPG/1920px-Amasra_364.JPG" credit="Foto: Vikiçizer / Wikimedia Commons" placeholder="Tur fotoğrafı 4" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">Amasra</div>
+        </div>
+        <div class="gh-tile" style="position:relative; border-radius:18px; overflow:hidden;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-5" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Safranbolu_Evleri_2014.jpg/1920px-Safranbolu_Evleri_2014.jpg" credit="Foto: Hamdigumus / Wikimedia Commons" placeholder="Tur fotoğrafı 5" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">Safranbolu</div>
+        </div>
+        <div class="gh-tile gh-gal-wide" style="position:relative; border-radius:18px; overflow:hidden; grid-column:span 2;">
+          <div class="gh-zoom" style="position:absolute; inset:0;"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="v2-galeri-6" shape="rect" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Istanbul_Bosphorus_Maidens_Tower_IMG_8123_1920.jpg/1920px-Istanbul_Bosphorus_Maidens_Tower_IMG_8123_1920.jpg" credit="Foto: Alexxx1979 / Wikimedia Commons" placeholder="Tur fotoğrafı 6" hint-size="100%,100%" style="position:absolute; inset:0;"></x-import></div>
+          <div style="position:absolute; left:18px; bottom:16px; background:rgba(20,19,15,0.55); backdrop-filter:blur(8px); color:#FFFFFF; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; pointer-events:none;">İstanbul</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section id="sss" data-screen-label="Sıkça Sorulan Sorular" style="scroll-margin-top:24px; padding:clamp(40px,6vw,72px) 0 clamp(64px,9vw,112px);">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:clamp(24px,5vw,64px); align-items:start;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#7A6200;">
+          <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+          SSS
+        </div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 14px;">Sıkça sorulan <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">sorular</em></h2>
+        <p style="color:#5E5A4E; font-size:16px; line-height:1.65; margin:0; max-width:380px;">Aradığınız cevabı bulamadıysanız bizi arayın ya da WhatsApp'tan yazın.</p>
+      </div>
+      <div style="grid-column:span 1;">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <div style="border-top:1px solid #DDD8CA;">
+            <button onClick="{{ f.toggle }}" style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; background:none; border:none; cursor:pointer; font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:600; letter-spacing:-0.01em; text-align:left; color:#14130F;">
+              <span>{{ f.q }}</span>
+              <span style="{{ f.iconStyle }}">+</span>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 40px 22px 0; color:#5E5A4E; line-height:1.7; font-size:15.5px;">{{ f.a }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid #DDD8CA;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REZERVASYON -->
+  <section id="rezervasyon" data-screen-label="Rezervasyon" style="scroll-margin-top:24px; background:#14130F; color:#FFFFFF; padding:clamp(64px,9vw,112px) 0; position:relative; overflow:hidden;">
+    <div style="position:absolute; left:-160px; bottom:-200px; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(245,196,0,0.18), rgba(245,196,0,0) 70%); pointer-events:none;"></div>
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px; display:flex; flex-wrap:wrap; gap:clamp(32px,6vw,72px); align-items:flex-start; position:relative;">
+      <div style="flex:1 1 380px; min-width:280px;">
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#F5C400;">
+          <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+          REZERVASYON
+        </div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 16px;">Talebinizi bırakın, <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#F5C400;">sizi arayalım.</em></h2>
+        <p style="color:rgba(255,255,255,0.7); font-size:16px; line-height:1.7; margin:0 0 32px; max-width:460px;">Formu doldurun, ekibimiz sizi arayarak uygun turu birlikte planlasın. Dilerseniz doğrudan telefonla da rezervasyon yaptırabilirsiniz.</p>
+        <a href="tel:+903762121880" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(28px,3.5vw,44px); letter-spacing:-0.03em; color:#FFFFFF; text-decoration:none;" style-hover="color:#F5C400;">0376 212 18 80</a>
+        <div style="color:rgba(255,255,255,0.55); font-size:14px; margin-top:6px;">GSM · 0545 805 72 24</div>
+        <div style="margin-top:24px;">
+          <a href="https://wa.me/{{ waNumber }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; background:#1DA851; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:15px; padding:13px 24px; border-radius:999px;" style-hover="background:#178A42; color:#FFFFFF;">
+            <span style="width:9px; height:9px; background:#7CF5AE; border-radius:50%; display:block;"></span>
+            WhatsApp'tan Yazın
+          </a>
+        </div>
+      </div>
+      <div style="flex:1.3 1 480px; min-width:290px; background:#FFFFFF; color:#14130F; border-radius:24px; padding:clamp(22px,4.5vw,34px) clamp(20px,4vw,32px); box-shadow:0 40px 80px -20px rgba(0,0,0,0.5);">
+        <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ handleSubmit }}" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+            <div>
+              <label for="rz-ad" style="display:block; font-size:12.5px; font-weight:700; letter-spacing:0.04em; margin-bottom:7px; color:#5E5A4E;">AD SOYAD</label>
+              <input id="rz-ad" name="ad" type="text" required="required" placeholder="Adınız Soyadınız" style="width:100%; box-sizing:border-box; border:1px solid #DDD8CA; border-radius:12px; padding:14px 16px; font-size:15px; background:#F9F7F2;">
+            </div>
+            <div>
+              <label for="rz-tel" style="display:block; font-size:12.5px; font-weight:700; letter-spacing:0.04em; margin-bottom:7px; color:#5E5A4E;">TELEFON</label>
+              <input id="rz-tel" name="telefon" type="tel" required="required" placeholder="05__ ___ __ __" style="width:100%; box-sizing:border-box; border:1px solid #DDD8CA; border-radius:12px; padding:14px 16px; font-size:15px; background:#F9F7F2;">
+            </div>
+            <div>
+              <label for="rz-tarih" style="display:block; font-size:12.5px; font-weight:700; letter-spacing:0.04em; margin-bottom:7px; color:#5E5A4E;">TARİH</label>
+              <input id="rz-tarih" name="tarih" type="date" style="width:100%; box-sizing:border-box; border:1px solid #DDD8CA; border-radius:12px; padding:13px 14px; font-size:15px; background:#F9F7F2;">
+            </div>
+            <div>
+              <label for="rz-kisi" style="display:block; font-size:12.5px; font-weight:700; letter-spacing:0.04em; margin-bottom:7px; color:#5E5A4E;">KİŞİ SAYISI</label>
+              <input id="rz-kisi" name="kisi" type="number" min="1" defaultValue="2" style="width:100%; box-sizing:border-box; border:1px solid #DDD8CA; border-radius:12px; padding:13px 14px; font-size:15px; background:#F9F7F2;">
+            </div>
+            <div style="grid-column:1/-1;">
+              <label for="rz-not" style="display:block; font-size:12.5px; font-weight:700; letter-spacing:0.04em; margin-bottom:7px; color:#5E5A4E;">NOTUNUZ (İSTEĞE BAĞLI)</label>
+              <textarea id="rz-not" name="not" rows="3" placeholder="Eklemek istediğiniz bilgiler…" style="width:100%; box-sizing:border-box; border:1px solid #DDD8CA; border-radius:12px; padding:14px 16px; font-size:15px; background:#F9F7F2; resize:vertical;"></textarea>
+            </div>
+            <button type="submit" style="grid-column:1/-1; background:#14130F; color:#FFFFFF; border:none; cursor:pointer; font-weight:800; font-size:16px; padding:17px; border-radius:999px; transition:background .2s, color .2s;" style-hover="background:#F5C400; color:#14130F;">Rezervasyon Talebi Gönder</button>
+            <div style="grid-column:1/-1; color:#8E8977; font-size:13px; line-height:1.5; text-align:center;">Form bir ön taleptir; rezervasyonunuz, ekibimiz sizi aradıktan sonra kesinleşir.</div>
+          </form>
+        </sc-if>
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; padding:36px 12px;">
+            <div style="width:60px; height:60px; border-radius:50%; background:#F5C400; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; margin:0 auto 18px;">✓</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:30px; letter-spacing:-0.02em;">Talebiniz alındı</div>
+            <p style="color:#5E5A4E; font-size:15.5px; line-height:1.6; margin:12px 0 22px;">Teşekkürler! Ekibimiz en kısa sürede sizi arayarak rezervasyonunuzu kesinleştirecek.</p>
+            <button onClick="{{ resetForm }}" style="background:none; border:1px solid #DDD8CA; border-radius:999px; padding:12px 22px; font-weight:700; font-size:14px; cursor:pointer; color:#14130F;" style-hover="border-color:#14130F;">Yeni talep oluştur</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" data-screen-label="İletişim" style="scroll-margin-top:24px; padding:clamp(64px,9vw,112px) 0 clamp(56px,8vw,96px);">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px;">
+      <div style="display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:0.18em; color:#7A6200;">
+        <span style="width:28px; height:2px; background:#F5C400; display:block;"></span>
+        İLETİŞİM
+      </div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(34px,4.5vw,60px); line-height:1; letter-spacing:-0.03em; margin:18px 0 36px;">Bize <em style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;">ulaşın</em></h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px; align-items:stretch;">
+        <div style="display:grid; grid-template-columns:1fr; gap:14px; align-content:start;">
+          <a href="tel:+903762121880" style="text-decoration:none; display:block; background:#FFFFFF; border-radius:18px; padding:20px 22px; box-shadow:0 1px 0 rgba(20,19,15,0.06);" style-hover="transform:translateY(-3px); box-shadow:0 20px 40px -20px rgba(20,19,15,0.3);">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.14em; color:#8E8977;">TELEFON</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em; margin-top:6px; color:#14130F;">0376 212 18 80</div>
+            <div style="font-weight:600; font-size:14px; margin-top:2px; color:#5E5A4E;">GSM · 0545 805 72 24</div>
+          </a>
+          <a href="https://wa.me/{{ waNumber }}" target="_blank" rel="noopener" style="text-decoration:none; display:block; background:#FFFFFF; border-radius:18px; padding:20px 22px; box-shadow:0 1px 0 rgba(20,19,15,0.06);" style-hover="transform:translateY(-3px); box-shadow:0 20px 40px -20px rgba(20,19,15,0.3);">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.14em; color:#8E8977;">WHATSAPP</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em; margin-top:6px; color:#1DA851;">Mesaj gönderin</div>
+          </a>
+          <div style="background:#FFFFFF; border-radius:18px; padding:20px 22px; box-shadow:0 1px 0 rgba(20,19,15,0.06);">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.14em; color:#8E8977;">ADRES</div>
+            <div style="font-weight:600; font-size:15.5px; line-height:1.55; margin-top:6px;">Abdulhalik Renda Mah. Ankara Cad. No: 22/A<br>18100 Merkez / Çankırı</div>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:20px 22px; box-shadow:0 1px 0 rgba(20,19,15,0.06);">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.14em; color:#8E8977;">ÇALIŞMA SAATLERİ</div>
+            <div style="font-weight:600; font-size:15.5px; line-height:1.55; margin-top:6px;">Hafta içi 09.00–18.00<br>Cumartesi 09.00–14.00</div>
+          </div>
+        </div>
+        <div style="grid-column:span 2; position:relative; border-radius:22px; overflow:hidden; min-height:420px; box-shadow:0 1px 0 rgba(20,19,15,0.06);">
+          <div ref="{{ mapRef }}" style="position:absolute; inset:0; z-index:1; background:#E6E1D4;"></div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Abdulhalik+Renda+Mah.+Ankara+Cad.+No:+22/A+%C3%87ank%C4%B1r%C4%B1" target="_blank" rel="noopener" style="position:absolute; top:14px; right:14px; z-index:2; background:#14130F; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:13px; padding:11px 18px; border-radius:999px; box-shadow:0 8px 20px rgba(0,0,0,0.22);" style-hover="background:#F5C400; color:#14130F;">Yol Tarifi Al</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-screen-label="Footer" style="background:#14130F; color:rgba(255,255,255,0.55); border-top:1px solid rgba(255,255,255,0.08);">
+    <div style="max-width:1240px; margin:0 auto; padding:56px 24px 0; display:flex; flex-wrap:wrap; gap:44px; justify-content:space-between;">
+      <div style="flex:1 1 300px; min-width:260px;">
+        <div style="display:flex; align-items:center; gap:12px; color:#FFFFFF;">
+          <svg width="54" height="54" viewBox="0 0 54 54" aria-label="Günse Hayat logo" style="flex:none;">
+          <defs>
+            <linearGradient id="gh-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD84A"></stop><stop offset="1" stop-color="#F0B800"></stop></linearGradient>
+            <marker id="gh-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#14130F"></path></marker>
+          </defs>
+          <rect x="6" y="6" width="42" height="42" rx="12" transform="rotate(-10 27 27)" fill="url(#gh-lg)"></rect>
+          <rect x="6" y="6" width="42" height="42" rx="12" transform="rotate(-10 27 27)" fill="none" stroke="#14130F" stroke-opacity="0.12"></rect>
+          <path d="M38 27 A11 11 0 1 1 33 17.5" fill="none" stroke="#14130F" stroke-width="5.5" stroke-linecap="round" marker-end="url(#gh-arrow)"></path>
+          <path d="M38 27 L27 27" stroke="#14130F" stroke-width="5.5" stroke-linecap="round"></path>
+          <path d="M38 27 A11 11 0 1 1 33.8 18.6" fill="none" stroke="#F5C400" stroke-width="1.1" stroke-dasharray="2.4 2.6" opacity="0.9"></path>
+          <circle cx="27" cy="27" r="1.6" fill="#F5C400"></circle>
+        </svg>
+          <div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px; line-height:1; letter-spacing:-0.03em; display:flex; gap:7px; font-style:italic;">
+              <span>GÜNSE</span><span style="color:#F5C400;">HAYAT</span>
+            </div>
+            <div style="font-size:9.5px; font-weight:700; letter-spacing:0.28em; color:rgba(255,255,255,0.6); margin-top:5px;">TURİZM SEYAHAT ACENTESİ</div>
+          </div>
+        </div>
+        <p style="font-size:14.5px; line-height:1.7; margin:18px 0 0; max-width:320px;">Çankırı kalkışlı günübirlik kültür turları, yurtiçi paket turlar ve ihale bazlı kurumsal organizasyonlar.</p>
+      </div>
+      <div style="flex:0 1 auto;">
+        <div style="font-size:11.5px; font-weight:700; letter-spacing:0.16em; color:rgba(255,255,255,0.4); margin-bottom:14px;">SAYFALAR</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
+          <a href="#turlar" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">Turlar</a>
+          <a href="#hakkimizda" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">Hakkımızda</a>
+          <a href="#kurumsal" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">Kurumsal</a>
+          <a href="#galeri" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">Galeri</a>
+          <a href="#sss" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">SSS</a>
+          <a href="#rezervasyon" style="color:rgba(255,255,255,0.8); text-decoration:none;" style-hover="color:#F5C400;">Rezervasyon</a>
+        </div>
+      </div>
+      <div style="flex:0 1 auto;">
+        <div style="font-size:11.5px; font-weight:700; letter-spacing:0.16em; color:rgba(255,255,255,0.4); margin-bottom:14px;">İLETİŞİM</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
+          <a href="tel:+903762121880" style="color:#F5C400; text-decoration:none; font-weight:700; font-size:17px;">0376 212 18 80</a>
+          <div style="color:rgba(255,255,255,0.8);">GSM · 0545 805 72 24</div>
+          <div style="color:rgba(255,255,255,0.8);">Abdulhalik Renda Mah. Ankara Cad. No: 22/A<br>Merkez / Çankırı</div>
+          <div>Hafta içi 09.00–18.00 · Cmt 09.00–14.00</div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08); margin-top:48px;">
+      <div style="max-width:1240px; margin:0 auto; padding:20px 24px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px;">
+        <div>© 2026 Günse Hayat Turizm Seyahat Acentesi</div>
+        <div>Merkez / Çankırı</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP SABİT BUTON -->
+  <a href="https://wa.me/{{ waNumber }}" target="_blank" rel="noopener" style="position:fixed; right:20px; bottom:20px; z-index:60; background:#1DA851; color:#FFFFFF; font-weight:700; font-size:15px; padding:14px 22px; border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,0.28); text-decoration:none; display:flex; align-items:center; gap:10px;" style-hover="background:#178A42; color:#FFFFFF; transform:translateY(-2px);">
+    <span style="width:10px; height:10px; background:#7CF5AE; border-radius:50%; display:block;"></span>
+    WhatsApp
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;whatsappNumber&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;905458057224&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;İletişim&quot; },
+  &quot;showPrices&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Turlar&quot; }
+}">
+class Component extends DCLogic {
+  state = { filter: 'hepsi', openFaq: 0, submitted: false, menuOpen: false, slide: 0 };
+  mapRef = React.createRef();
+
+  heroSlides = [
+    { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Hot_air_balloons_over_valleys_near_G%C3%B6reme%2C_Cappadocia_at_dawn_2.JPG/1920px-Hot_air_balloons_over_valleys_near_G%C3%B6reme%2C_Cappadocia_at_dawn_2.JPG', kicker: 'KAPADOKYA · 1 GECE 2 GÜN', word: "Türkiye'yi" },
+    { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Istanbul_Bosphorus_Maidens_Tower_IMG_8123_1920.jpg/1920px-Istanbul_Bosphorus_Maidens_Tower_IMG_8123_1920.jpg', kicker: 'İSTANBUL · BOĞAZ VE TARİHİ YARIMADA', word: "İstanbul'u" },
+    { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg/1920px-Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg', kicker: 'BATI KARADENİZ · AMASRA & SAFRANBOLU', word: "Karadeniz'i" },
+    { img: 'https://upload.wikimedia.org/wikipedia/commons/5/55/Ilgaz_Da%C4%9F%C4%B1_-_panoramio.jpg', kicker: 'ILGAZ · DOĞA VE YAYLA TURU', word: "Ilgaz'ı" }
+  ];
+
+  startSlider() {
+    clearInterval(this._slideTimer);
+    this._slideTimer = setInterval(() => {
+      this.setState(s => ({ slide: (s.slide + 1) % this.heroSlides.length }));
+    }, 6000);
+  }
+
+  componentDidMount() {
+    this.heroSlides.forEach(s => { const i = new Image(); i.src = s.img; });
+    this.startSlider();
+    this._mapTimer = setInterval(() => {
+      if (!window.L || !this.mapRef.current) return;
+      clearInterval(this._mapTimer);
+      if (this._map || this.mapRef.current._leaflet_id) return;
+      const pos = [40.6010, 33.6153];
+      const map = L.map(this.mapRef.current, { scrollWheelZoom: false }).setView(pos, 15);
+      this._map = map;
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+      const pin = L.divIcon({
+        className: '',
+        html: '<div style="width:34px;height:34px;background:#F5C400;border:3px solid #14130F;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:10px;background:#14130F;border-radius:50%;transform:rotate(45deg);"></div></div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 32],
+        popupAnchor: [0, -30]
+      });
+      L.marker(pos, { icon: pin }).addTo(map)
+        .bindPopup('<b>Günse Hayat Turizm</b><br>Abdulhalik Renda Mah. Ankara Cad. No: 22/A<br>Merkez / Çankırı')
+        .openPopup();
+      setTimeout(() => map.invalidateSize(), 300);
+    }, 200);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this._mapTimer);
+    clearInterval(this._slideTimer);
+    if (this._map) { this._map.remove(); this._map = null; }
+  }
+
+  burgerBar(n) {
+    const open = this.state.menuOpen;
+    return {
+      width: '18px', height: '2px', background: '#FFFFFF', display: 'block',
+      borderRadius: '2px', transition: 'transform 0.2s, opacity 0.2s',
+      transform: open ? (n === 1 ? 'translateY(6.5px) rotate(45deg)' : n === 3 ? 'translateY(-6.5px) rotate(-45deg)' : 'none') : 'none',
+      opacity: open && n === 2 ? 0 : 1
+    };
+  }
+
+  tours = [
+    { badge: 'Günübirlik', title: 'Günübirlik Kültür Turu', desc: 'Müzeler, tarihi çarşı ve şehir merkezi gezisi.', sure: '1 Gün · Çankırı kalkışlı', price: '₺950', cat: 'gunubirlik', slot: 'tur-kultur', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/%C3%87ank%C4%B1r%C4%B1_154.jpg/1920px-%C3%87ank%C4%B1r%C4%B1_154.jpg', credit: 'Foto: Dosseman / Wikimedia Commons' },
+    { badge: 'Günübirlik', title: 'Doğa & Yayla Turu', desc: 'Yürüyüş parkurları, piknik ve fotoğraf molaları.', sure: '1 Gün · Çankırı kalkışlı', price: '₺1.150', cat: 'gunubirlik', slot: 'tur-doga', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Ilgaz_Da%C4%9F%C4%B1.jpg/1920px-Ilgaz_Da%C4%9F%C4%B1.jpg', credit: 'Foto: Nedim Ardoğa / Wikimedia Commons' },
+    { badge: 'Günübirlik', title: 'Tuz Mağarası & Şehir Turu', desc: 'Yeraltı tuz şehri ve Çankırı merkez gezisi.', sure: '1 Gün · Çankırı kalkışlı', price: '₺1.400', cat: 'gunubirlik', slot: 'tur-tuz', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/%C3%87ANKIRI_TUZ_MA%C4%9EARASI.jpg/1920px-%C3%87ANKIRI_TUZ_MA%C4%9EARASI.jpg', credit: 'Foto: Acar54 / Wikimedia Commons' },
+    { badge: 'Paket Tur', title: 'Kapadokya Turu', desc: 'Vadiler, yeraltı şehirleri ve konaklamalı keşif.', sure: '1 Gece · 2 Gün', price: '₺4.950', cat: 'paket', slot: 'tur-kapadokya', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Cappadocia_Aerial_View_Landscape.jpg/1920px-Cappadocia_Aerial_View_Landscape.jpg', credit: 'Foto: Benh Lieu Song / Wikimedia Commons' },
+    { badge: 'Paket Tur', title: 'Batı Karadeniz Turu', desc: 'Amasra, Safranbolu ve sahil kasabalarında konaklamalı tur.', sure: '2 Gece · 3 Gün', price: '₺7.250', cat: 'paket', slot: 'tur-karadeniz', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg/1920px-Amasra%2C_Turkey%2C_Castle%2C_view_from_the_island.jpg', credit: 'Foto: Babbsack / Wikimedia Commons' },
+    { badge: 'Paket Tur', title: 'İstanbul Turu', desc: 'Boğaz, Kız Kulesi ve tarihi yarımada keşfi.', sure: '1 Gece · 2 Gün', price: '₺5.500', cat: 'paket', slot: 'tur-istanbul', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/The_Maiden%27s_Tower%28K%C4%B1z_Kulesi_or_Leander%27s_Tower%29%2C_Bosphorus%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg/1920px-The_Maiden%27s_Tower%28K%C4%B1z_Kulesi_or_Leander%27s_Tower%29%2C_Bosphorus%2C_Istanbul%2C_Turkiye_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg', credit: 'Foto: Ank Kumar / Wikimedia Commons' }
+  ];
+
+  faqs = [
+    { q: 'Rezervasyon nasıl yapılıyor?', a: 'Telefonla (0376 212 18 80), WhatsApp üzerinden veya sayfadaki rezervasyon formunu doldurarak talep bırakabilirsiniz. Ekibimiz sizi arayarak rezervasyonunuzu kesinleştirir.' },
+    { q: 'Turlar nereden kalkıyor?', a: 'Tüm turlarımız Çankırı merkezden kalkar. Kesin kalkış noktası ve saati, rezervasyonunuz onaylandıktan sonra size bildirilir.' },
+    { q: 'Tur bedeline neler dahil?', a: 'Ulaşım, rehberlik hizmeti ve programda belirtilen gezi noktalarının girişleri dahildir. Yemek ve kişisel harcamalar tur detayında ayrıca belirtilir.' },
+    { q: 'İptal ve iade koşulları nelerdir?', a: 'Kalkış tarihinden 72 saat öncesine kadar ücretsiz iptal edebilirsiniz. Ayrıntılı iptal koşulları rezervasyon sırasında paylaşılır.' },
+    { q: 'Çocuklar için indirim uygulanıyor mu?', a: '0-6 yaş koltuksuz ücretsizdir; 7-12 yaş için indirimli tarife uygulanır. Detaylar tur programına göre değişebilir.' }
+  ];
+
+  tabStyle(active) {
+    return {
+      padding: '10px 18px',
+      borderRadius: '999px',
+      border: 'none',
+      background: active ? '#14130F' : 'transparent',
+      color: active ? '#F5C400' : '#5E5A4E',
+      fontWeight: 700,
+      fontSize: '14px',
+      cursor: 'pointer',
+      transition: 'background .2s, color .2s'
+    };
+  }
+
+  renderVals() {
+    const showPrices = this.props.showPrices ?? false;
+    const waNumber = String(this.props.whatsappNumber ?? '905458057224').replace(/\D/g, '');
+    const filter = this.state.filter;
+
+    const tours = this.tours
+      .filter(t => filter === 'hepsi' || t.cat === filter)
+      .map(t => ({ ...t, waText: encodeURIComponent('Merhaba, ' + t.title + ' hakkında bilgi almak istiyorum.') }));
+
+    const faqs = this.faqs.map((f, i) => {
+      const open = this.state.openFaq === i;
+      return {
+        ...f,
+        open,
+        toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i })),
+        iconStyle: {
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          width: '30px', height: '30px', borderRadius: '50%',
+          border: open ? '1px solid #14130F' : '1px solid #DDD8CA',
+          background: open ? '#14130F' : 'transparent',
+          color: open ? '#F5C400' : '#14130F',
+          fontSize: '18px', fontWeight: 500, fontFamily: 'Manrope, sans-serif',
+          transform: open ? 'rotate(45deg)' : 'none',
+          transition: 'transform 0.25s, background 0.2s', flex: 'none'
+        }
+      };
+    });
+
+    const slide = this.state.slide;
+    const heroSlides = React.createElement('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden' } },
+      this.heroSlides.map((s, i) => React.createElement('div', {
+        key: i,
+        className: 'gh-slide' + (i === slide ? ' gh-slide-on' : ''),
+        style: { backgroundImage: 'url("' + s.img + '")', opacity: i === slide ? 1 : 0, zIndex: i === slide ? 2 : 1 }
+      }))
+    );
+    const heroDots = this.heroSlides.map((s, i) => ({
+      label: 'Slayt ' + (i + 1),
+      go: () => { this.setState({ slide: i }); this.startSlider(); },
+      style: {
+        width: '10px', height: i === slide ? '34px' : '10px', borderRadius: '999px', border: 'none', padding: 0, cursor: 'pointer',
+        background: i === slide ? '#F5C400' : 'rgba(255,255,255,0.45)', transition: 'height .4s, background .3s'
+      }
+    }));
+    const heroProgressStyle = { height: '100%', background: '#F5C400', width: ((slide + 1) / this.heroSlides.length * 100) + '%', transition: 'width .6s ease' };
+
+    return {
+      heroSlides, heroDots, heroProgressStyle,
+      heroKicker: this.heroSlides[slide].kicker,
+      heroWord: this.heroSlides[slide].word,
+      mapRef: this.mapRef,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      burgerBar1: this.burgerBar(1),
+      burgerBar2: this.burgerBar(2),
+      burgerBar3: this.burgerBar(3),
+      showPrices,
+      hidePrices: !showPrices,
+      waNumber,
+      tours,
+      faqs,
+      submitted: this.state.submitted,
+      showForm: !this.state.submitted,
+      handleSubmit: (e) => { e.preventDefault(); this.setState({ submitted: true }); },
+      resetForm: () => this.setState({ submitted: false }),
+      setHepsi: () => this.setState({ filter: 'hepsi' }),
+      setGunubirlik: () => this.setState({ filter: 'gunubirlik' }),
+      setPaket: () => this.setState({ filter: 'paket' }),
+      tabHepsi: this.tabStyle(filter === 'hepsi'),
+      tabGun: this.tabStyle(filter === 'gunubirlik'),
+      tabPaket: this.tabStyle(filter === 'paket')
+    };
+  }
+}
+</script>
+</body>
 </html>
